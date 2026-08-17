@@ -10,7 +10,6 @@ import {
 import { HiSparkles } from 'react-icons/hi'
 
 export default function Hero({ isDarkMode = false }) {
-  // Animation Variants
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -166,7 +165,7 @@ export default function Hero({ isDarkMode = false }) {
                 }`}>
                   <FaUserAlt className="w-8 h-8" />
                 </div>
-                <span className="text-xs font-semibold tracking-wide">Photo Space</span>
+                <span className="text-xs font-semibold tracking-wide"></span>
               </div>
             </div>
 
@@ -179,13 +178,7 @@ export default function Hero({ isDarkMode = false }) {
                   : 'bg-white border-slate-100 text-slate-800 shadow-slate-200/80'
               }`}
             >
-              <div className="p-2.5 bg-blue-50 text-blue-600 rounded-xl">
-                <FaBullhorn className="w-4 h-4" />
-              </div>
-              <div className="pr-1">
-                <p className="text-[10px] font-bold text-slate-400 uppercase">Average ROAS</p>
-                <p className="text-xs sm:text-sm font-extrabold text-slate-900">4.8x Return</p>
-              </div>
+              
             </motion.div>
 
             <motion.div

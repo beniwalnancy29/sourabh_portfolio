@@ -163,7 +163,6 @@ export default function Specialist({ isDarkMode = false }) {
             </motion.p>
           </div>
 
-          {/* 4-Step SMO Blueprint Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {smoStrategies.map((item, index) => {
               const IconComp = item.icon
@@ -180,7 +179,6 @@ export default function Specialist({ isDarkMode = false }) {
                   }`}
                 >
                   <div>
-                    {/* Top Step + Icon */}
                     <div className="flex items-center justify-between mb-5">
                       <div className="w-12 h-12 rounded-2xl flex items-center justify-center bg-gradient-to-br from-sky-500 to-blue-600 text-white shadow-md shadow-sky-500/20 group-hover:scale-110 transition-transform duration-300">
                         <IconComp className="w-5 h-5" />
@@ -221,7 +219,6 @@ export default function Specialist({ isDarkMode = false }) {
             })}
           </div>
 
-          {/* Interactive Platform Optimization Showcase */}
           <motion.div
             variants={cardVariants}
             className={`p-6 sm:p-10 rounded-3xl border shadow-xl ${
@@ -232,7 +229,6 @@ export default function Specialist({ isDarkMode = false }) {
           >
             <div className="flex flex-col lg:flex-row gap-8 items-center">
               
-              {/* Platform Selector Buttons */}
               <div className="w-full lg:w-5/12 space-y-3">
                 <div className="mb-4">
                   <span className="text-xs font-bold text-sky-600 uppercase tracking-wider">Targeted Frameworks</span>
@@ -263,7 +259,6 @@ export default function Specialist({ isDarkMode = false }) {
                 </div>
               </div>
 
-              {/* Dynamic Content Panel */}
               <div className="w-full lg:w-7/12">
                 <AnimatePresence mode="wait">
                   <motion.div
@@ -326,23 +321,6 @@ export default function Specialist({ isDarkMode = false }) {
               </div>
 
             </div>
-          </motion.div>
-
-          {/* Bottom Audit CTA */}
-          <motion.div variants={cardVariants} className="text-center pt-2">
-            <motion.a
-              href="#contact"
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.96 }}
-              className={`inline-flex items-center gap-2.5 px-8 py-4 rounded-2xl font-bold text-sm text-white shadow-lg transition-all duration-300 ${
-                isDarkMode
-                  ? 'bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-500 hover:to-indigo-500 shadow-sky-500/30'
-                  : 'bg-slate-900 hover:bg-slate-800 shadow-slate-900/20'
-              }`}
-            >
-              <span>Request a Free Social Media Audit</span>
-              <FaArrowRight className="w-3.5 h-3.5" />
-            </motion.a>
           </motion.div>
 
         </motion.div>

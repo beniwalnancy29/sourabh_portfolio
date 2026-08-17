@@ -220,22 +220,6 @@ export default function Projects({ isDarkMode = false }) {
           </AnimatePresence>
         </motion.div>
 
-        <div className="mt-16 text-center">
-          <div className="inline-flex flex-col sm:flex-row items-center gap-4 p-6 rounded-3xl bg-gradient-to-r from-sky-100 via-blue-50 to-sky-100 border border-sky-300 shadow-lg">
-            <div className="text-center sm:text-left">
-              <h4 className="text-base sm:text-lg font-bold text-slate-900">Want similar growth for your brand?</h4>
-              <p className="text-xs sm:text-sm text-slate-600">Get a custom SMO & ad campaign audit tailored for your business.</p>
-            </div>
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-xs sm:text-sm text-white bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 shadow-md shadow-blue-300/40 transition-all whitespace-nowrap"
-            >
-              <span>Get Free Strategy</span>
-              <FaArrowRight className="w-3.5 h-3.5" />
-            </a>
-          </div>
-        </div>
-
       </div>
     </section>
   )
