@@ -16,10 +16,9 @@ export default function Footer() {
         <div>
           <h3 className="text-lg font-semibold mb-4">Quick Links</h3>
           <ul className="space-y-2 text-gray-400">
-            <li><a href="#" className="hover:text-white transition">About</a></li>
-            <li><a href="#" className="hover:text-white transition">Services</a></li>
-            <li><a href="#" className="hover:text-white transition">Projects</a></li>
-            <li><a href="#" className="hover:text-white transition">Specialization</a></li>
+            <li><a href="../About" className="hover:text-white transition">About</a></li>
+            <li><a href="../Projects" className="hover:text-white transition">Projects</a></li>
+            <li><a href="../Specialist" className="hover:text-white transition">Specialization</a></li>
           </ul>
         </div>
 
@@ -52,16 +51,15 @@ export default function Footer() {
               <FaInstagram size={24} />
             </a>
 
-            <a href="#" className="bg-gray-800 p-2 rounded-full hover:bg-gray-600 transition">
+            <a href="https://github.com/sourabhsharma08" className="bg-gray-800 p-2 rounded-full hover:bg-gray-600 transition">
               <FaGithub size={24} />
             </a>
           </div>
         </div>
-
       </div>
 
       <div className="border-t border-gray-800 mt-8 pt-6 text-center text-gray-500 text-sm">
-        © {new Date().getFullYear()} Your Brand. All rights reserved.
+         {new Date().getFullYear()} Your Brand. All rights reserved.
       </div>
     </footer>
   )

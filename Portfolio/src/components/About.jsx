@@ -100,7 +100,7 @@ export default function About({ isDarkMode = false }) {
                 }`}
               >
                 <HiSparkles className="text-sky-500 w-4 h-4 animate-spin" style={{ animationDuration: '4s' }} />
-                <span>Growth Architect & SMO Specialist</span>
+                <span>Growth Architect </span>
               </div>
             </motion.div>
 
@@ -223,19 +223,6 @@ export default function About({ isDarkMode = false }) {
           </motion.div>
 
           <motion.div variants={cardVariants} className="text-center pt-2">
-            <motion.a
-              href="#contact"
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.96 }}
-              className={`inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl font-bold text-sm text-white shadow-lg transition-all duration-300 ${
-                isDarkMode
-                  ? 'bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-500 hover:to-indigo-500 shadow-sky-500/30'
-                  : 'bg-slate-900 hover:bg-slate-800 shadow-slate-900/20'
-              }`}
-            >
-              <span>Explore Marketing Services</span>
-              <FaArrowRight className="w-3.5 h-3.5" />
-            </motion.a>
           </motion.div>
         </motion.div>
       </div>
