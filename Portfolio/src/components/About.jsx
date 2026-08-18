@@ -13,8 +13,11 @@ import {
   FaArrowRight
 } from 'react-icons/fa'
 import { HiSparkles, HiTrendingUp } from 'react-icons/hi'
+import { useTheme } from '../context/ThemeContext'
 
-export default function About({ isDarkMode = false }) {
+export default function About() {
+  const { isDarkMode } = useTheme()
+
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -40,47 +43,51 @@ export default function About({ isDarkMode = false }) {
       icon: FaHashtag,
       title: 'Viral SMO Strategy',
       desc: 'Algorithm hacking & hashtag architecture for organic reach.',
-      gradient: 'from-sky-500 to-cyan-500',
+      gradient: isDarkMode ? 'from-indigo-600 to-purple-600' : 'from-indigo-500 to-purple-500',
       badge: 'Organic Scale',
     },
     {
       icon: FaBullhorn,
       title: 'Performance Ads',
       desc: 'Meta & Google Ads targeted for maximum ROI & conversions.',
-      gradient: 'from-blue-600 to-indigo-600',
+      gradient: isDarkMode ? 'from-purple-600 to-pink-600' : 'from-purple-500 to-pink-500',
       badge: 'Paid Growth',
     },
     {
       icon: FaUsers,
       title: 'Community Building',
       desc: 'Turning passive followers into loyal brand advocates.',
-      gradient: 'from-indigo-500 to-violet-600',
+      gradient: isDarkMode ? 'from-pink-600 to-indigo-600' : 'from-pink-500 to-indigo-500',
       badge: 'Engagement',
     },
     {
       icon: HiTrendingUp,
       title: 'Conversion Funnels',
       desc: 'High-intent lead generation & conversion rate optimization.',
-      gradient: 'from-cyan-500 to-blue-600',
+      gradient: isDarkMode ? 'from-indigo-500 to-purple-700' : 'from-indigo-600 to-purple-600',
       badge: 'Revenue',
     },
   ]
 
   const stats = [
-    { number: '3+', label: 'Years Exp.', icon: FaAward, color: 'text-sky-500' },
-    { number: '150+', label: 'Campaigns', icon: FaRocket, color: 'text-indigo-500' },
-    { number: '5M+', label: 'Impressions', icon: FaShareAlt, color: 'text-cyan-500' },
-    { number: '4.8x', label: 'Avg. ROAS', icon: FaBolt, color: 'text-amber-500' },
+    { number: '3+', label: 'Years Exp.', icon: FaAward, color: isDarkMode ? 'text-indigo-400' : 'text-indigo-600' },
+    { number: '150+', label: 'Campaigns', icon: FaRocket, color: isDarkMode ? 'text-purple-400' : 'text-purple-600' },
+    { number: '5M+', label: 'Impressions', icon: FaShareAlt, color: isDarkMode ? 'text-pink-400' : 'text-pink-600' },
+    { number: '4.8x', label: 'Avg. ROAS', icon: FaBolt, color: isDarkMode ? 'text-amber-400' : 'text-amber-500' },
   ]
 
   return (
     <section
       id="about"
       className={`relative py-20 lg:py-28 overflow-hidden transition-colors duration-500 ${
-        isDarkMode ? 'bg-sky-100/50' : 'bg-slate-50/70'
+        isDarkMode ? 'bg-slate-950' : 'bg-gradient-to-br from-indigo-50/50 via-white to-purple-50/50'
       }`}
     >
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-gradient-to-r from-sky-300/30 via-indigo-200/20 to-cyan-200/30 rounded-full blur-3xl pointer-events-none -z-10" />
+      <div className={`absolute top-1/3 left-1/2 -translate-x-1/2 w-[600px] h-[350px] rounded-full blur-3xl pointer-events-none -z-10 transition-colors duration-500 ${
+        isDarkMode 
+          ? 'bg-gradient-to-r from-indigo-600/20 via-purple-700/20 to-pink-600/20' 
+          : 'bg-gradient-to-r from-indigo-300/30 via-purple-200/20 to-pink-200/30'
+      }`} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <motion.div
@@ -93,25 +100,31 @@ export default function About({ isDarkMode = false }) {
           <div className="text-center max-w-2xl mx-auto space-y-4">
             <motion.div variants={cardVariants} className="inline-block">
               <div
-                className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold shadow-sm border transition-all ${
+                className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold shadow-sm border transition-all duration-500 ${
                   isDarkMode
-                    ? 'bg-white/80 border-sky-300 text-sky-900 shadow-sky-200/50'
-                    : 'bg-white border-sky-200 text-sky-700 shadow-slate-200/60'
+                    ? 'bg-slate-800/80 border-slate-700 text-indigo-300'
+                    : 'bg-white border-indigo-200 text-indigo-700 shadow-indigo-100/50'
                 }`}
               >
-                <HiSparkles className="text-sky-500 w-4 h-4 animate-spin" style={{ animationDuration: '4s' }} />
-                <span>Growth Architect </span>
+                <HiSparkles className={`w-4 h-4 animate-spin ${
+                  isDarkMode ? 'text-indigo-400' : 'text-indigo-600'
+                }`} style={{ animationDuration: '4s' }} />
+                <span>Growth Architect</span>
               </div>
             </motion.div>
 
             <motion.h2
               variants={cardVariants}
               className={`text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight transition-colors duration-500 ${
-                isDarkMode ? 'text-sky-950' : 'text-slate-900'
+                isDarkMode ? 'text-white' : 'text-slate-900'
               }`}
             >
               Transforming Attention Into{' '}
-              <span className="bg-gradient-to-r from-sky-600 via-blue-600 to-indigo-600 bg-clip-text text-transparent">
+              <span className={`bg-gradient-to-r ${
+                isDarkMode 
+                  ? 'from-indigo-400 via-purple-400 to-pink-400' 
+                  : 'from-indigo-600 via-purple-600 to-pink-600'
+              } bg-clip-text text-transparent`}>
                 Measurable Revenue
               </span>
             </motion.h2>
@@ -119,7 +132,7 @@ export default function About({ isDarkMode = false }) {
             <motion.p
               variants={cardVariants}
               className={`text-sm sm:text-base font-medium max-w-lg mx-auto transition-colors duration-500 ${
-                isDarkMode ? 'text-sky-900/80' : 'text-slate-600'
+                isDarkMode ? 'text-slate-400' : 'text-slate-600'
               }`}
             >
               Data-backed marketing and social media optimization designed to build brand authority and scale customer acquisition.
@@ -137,21 +150,21 @@ export default function About({ isDarkMode = false }) {
                   transition={{ type: 'spring', stiffness: 350, damping: 20 }}
                   className={`relative p-6 sm:p-7 rounded-3xl border backdrop-blur-xl transition-all duration-300 group ${
                     isDarkMode
-                      ? 'bg-white/80 border-sky-200/90 shadow-lg shadow-sky-200/30 hover:border-sky-400'
-                      : 'bg-white border-slate-200/80 shadow-md hover:shadow-xl hover:border-sky-300'
+                      ? 'bg-slate-900/80 border-slate-700 hover:border-indigo-500 shadow-lg shadow-slate-900/30'
+                      : 'bg-white border-indigo-200/80 shadow-md hover:shadow-xl hover:border-indigo-300'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-6">
                     <div
-                      className={`w-12 h-12 rounded-2xl flex items-center justify-center bg-gradient-to-br ${item.gradient} text-white shadow-md shadow-sky-500/20 group-hover:scale-110 transition-transform duration-300`}
+                      className={`w-12 h-12 rounded-2xl flex items-center justify-center bg-gradient-to-br ${item.gradient} text-white shadow-md shadow-indigo-500/20 group-hover:scale-110 transition-transform duration-300`}
                     >
                       <IconComponent className="w-6 h-6" />
                     </div>
                     <span
-                      className={`text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full ${
+                      className={`text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full transition-colors duration-500 ${
                         isDarkMode
-                          ? 'bg-sky-100 text-sky-800'
-                          : 'bg-slate-100 text-slate-700'
+                          ? 'bg-slate-800 text-indigo-300'
+                          : 'bg-indigo-100 text-indigo-700'
                       }`}
                     >
                       {item.badge}
@@ -160,20 +173,24 @@ export default function About({ isDarkMode = false }) {
 
                   <h3
                     className={`text-lg font-black mb-2 transition-colors duration-300 ${
-                      isDarkMode ? 'text-sky-950 group-hover:text-sky-600' : 'text-slate-900 group-hover:text-sky-600'
+                      isDarkMode ? 'text-white group-hover:text-indigo-400' : 'text-slate-900 group-hover:text-indigo-600'
                     }`}
                   >
                     {item.title}
                   </h3>
                   <p
-                    className={`text-xs sm:text-sm font-medium leading-relaxed ${
-                      isDarkMode ? 'text-sky-900/70' : 'text-slate-500'
+                    className={`text-xs sm:text-sm font-medium leading-relaxed transition-colors duration-500 ${
+                      isDarkMode ? 'text-slate-400' : 'text-slate-500'
                     }`}
                   >
                     {item.desc}
                   </p>
 
-                  <div className="mt-5 w-8 h-1 rounded-full bg-slate-200 group-hover:w-full group-hover:bg-gradient-to-r group-hover:from-sky-500 group-hover:to-indigo-500 transition-all duration-300" />
+                  <div className={`mt-5 w-8 h-1 rounded-full transition-all duration-300 ${
+                    isDarkMode 
+                      ? 'bg-slate-700 group-hover:w-full group-hover:bg-gradient-to-r group-hover:from-indigo-500 group-hover:to-purple-500' 
+                      : 'bg-indigo-200 group-hover:w-full group-hover:bg-gradient-to-r group-hover:from-indigo-500 group-hover:to-purple-500'
+                  }`} />
                 </motion.div>
               )
             })}
@@ -181,10 +198,10 @@ export default function About({ isDarkMode = false }) {
 
           <motion.div
             variants={cardVariants}
-            className={`grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 p-6 sm:p-8 rounded-3xl border shadow-xl ${
+            className={`grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 p-6 sm:p-8 rounded-3xl border shadow-xl transition-colors duration-500 ${
               isDarkMode
-                ? 'bg-sky-100/90 border-sky-300 shadow-sky-200/40'
-                : 'bg-white border-slate-200/90 shadow-slate-200/60'
+                ? 'bg-slate-900/80 border-slate-700 shadow-slate-900/50'
+                : 'bg-white border-indigo-200/90 shadow-indigo-200/60'
             }`}
           >
             {stats.map((stat, index) => {
@@ -195,23 +212,23 @@ export default function About({ isDarkMode = false }) {
                   className="flex items-center gap-3.5 sm:gap-4 p-2 sm:p-3 justify-center lg:justify-start"
                 >
                   <div
-                    className={`p-3 rounded-2xl ${
-                      isDarkMode ? 'bg-white shadow-sm' : 'bg-slate-50 shadow-inner'
+                    className={`p-3 rounded-2xl transition-colors duration-500 ${
+                      isDarkMode ? 'bg-slate-800 shadow-sm' : 'bg-indigo-50 shadow-inner'
                     }`}
                   >
                     <StatIcon className={`w-5 h-5 ${stat.color}`} />
                   </div>
                   <div>
                     <h4
-                      className={`text-xl sm:text-2xl font-black ${
-                        isDarkMode ? 'text-sky-950' : 'text-slate-900'
+                      className={`text-xl sm:text-2xl font-black transition-colors duration-500 ${
+                        isDarkMode ? 'text-white' : 'text-slate-900'
                       }`}
                     >
                       {stat.number}
                     </h4>
                     <p
-                      className={`text-[11px] sm:text-xs font-bold uppercase tracking-wider ${
-                        isDarkMode ? 'text-sky-800/70' : 'text-slate-400'
+                      className={`text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-colors duration-500 ${
+                        isDarkMode ? 'text-slate-500' : 'text-slate-400'
                       }`}
                     >
                       {stat.label}

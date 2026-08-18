@@ -16,8 +16,10 @@ import {
 } from 'react-icons/fa'
 import { HiSparkles, HiLightningBolt } from 'react-icons/hi'
 import { RiShareForwardFill } from 'react-icons/ri'
+import { useTheme } from '../context/ThemeContext'
 
-export default function Specialist({ isDarkMode = false }) {
+export default function Specialist() {
+  const { isDarkMode } = useTheme()
   const [activePlatform, setActivePlatform] = useState(0)
 
   const containerVariants = {
@@ -77,7 +79,7 @@ export default function Specialist({ isDarkMode = false }) {
     {
       name: 'Instagram SMO',
       icon: FaInstagram,
-      color: 'from-pink-500 to-rose-600',
+      color: isDarkMode ? 'from-indigo-600 to-purple-600' : 'from-pink-600 to-purple-600',
       badge: 'Visual & Reels SEO',
       focus: 'Reels Retention, Profile Keyword Search, Story Engagement Funnels, Grid Aesthetics.',
       kpi: '+220% Explore Feed Reach',
@@ -85,7 +87,7 @@ export default function Specialist({ isDarkMode = false }) {
     {
       name: 'LinkedIn SMO',
       icon: FaLinkedinIn,
-      color: 'from-sky-600 to-blue-700',
+      color: isDarkMode ? 'from-purple-600 to-pink-600' : 'from-indigo-600 to-pink-600',
       badge: 'B2B Thought Leadership',
       focus: 'Creator Mode Optimization, Carousel Dwell-Time, Executive Branding, InMail Hooks.',
       kpi: '4.5x Profile Inbound Leads',
@@ -93,7 +95,7 @@ export default function Specialist({ isDarkMode = false }) {
     {
       name: 'YouTube SMO',
       icon: FaYoutube,
-      color: 'from-red-500 to-rose-700',
+      color: isDarkMode ? 'from-pink-600 to-indigo-600' : 'from-purple-600 to-indigo-600',
       badge: 'Video Search & Shorts',
       focus: 'Shorts Hook Optimization, High-CTR Thumbnail Strategy, Tag/Description Search Indexing.',
       kpi: '3.8x Organic Watch Hours',
@@ -101,7 +103,7 @@ export default function Specialist({ isDarkMode = false }) {
     {
       name: 'Facebook SMO',
       icon: FaFacebookF,
-      color: 'from-blue-600 to-indigo-600',
+      color: isDarkMode ? 'from-indigo-500 to-purple-700' : 'from-indigo-500 to-purple-600',
       badge: 'Viral Groups & Pages',
       focus: 'Page Authority Scoring, Community Group Funneling, Viral Video Share Triggers.',
       kpi: '+180% Organic Post Shares',
@@ -112,11 +114,15 @@ export default function Specialist({ isDarkMode = false }) {
     <section
       id="specialist"
       className={`relative py-20 lg:py-28 overflow-hidden transition-colors duration-500 ${
-        isDarkMode ? 'bg-sky-100/40' : 'bg-slate-50/60'
+        isDarkMode ? 'bg-slate-950' : 'bg-gradient-to-br from-indigo-50/50 via-white to-purple-50/50'
       }`}
     >
       {/* Background Ambient Glows */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-gradient-to-r from-sky-300/25 via-cyan-200/30 to-indigo-200/25 rounded-full blur-3xl pointer-events-none -z-10" />
+      <div className={`absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[350px] rounded-full blur-3xl pointer-events-none -z-10 transition-colors duration-500 ${
+        isDarkMode 
+          ? 'bg-gradient-to-r from-indigo-600/20 via-purple-700/20 to-pink-600/20' 
+          : 'bg-gradient-to-r from-indigo-300/25 via-purple-300/30 to-pink-200/25'
+      }`} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <motion.div
@@ -130,13 +136,15 @@ export default function Specialist({ isDarkMode = false }) {
           <div className="text-center max-w-3xl mx-auto space-y-4">
             <motion.div variants={cardVariants} className="inline-block">
               <div
-                className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold shadow-sm border transition-all ${
+                className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold shadow-sm border transition-all duration-500 ${
                   isDarkMode
-                    ? 'bg-white/90 border-sky-300 text-sky-900 shadow-sky-200/50'
-                    : 'bg-white border-sky-200 text-sky-700 shadow-slate-200/60'
+                    ? 'bg-slate-800/80 border-slate-700 text-indigo-300'
+                    : 'bg-white border-indigo-200 text-indigo-700 shadow-indigo-100/50'
                 }`}
               >
-                <HiSparkles className="text-sky-500 w-4 h-4 animate-spin" style={{ animationDuration: '4s' }} />
+                <HiSparkles className={`w-4 h-4 animate-spin ${
+                  isDarkMode ? 'text-indigo-400' : 'text-indigo-600'
+                }`} style={{ animationDuration: '4s' }} />
                 <span>Social Media Optimization (SMO) Dedicated</span>
               </div>
             </motion.div>
@@ -144,11 +152,15 @@ export default function Specialist({ isDarkMode = false }) {
             <motion.h2
               variants={cardVariants}
               className={`text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight transition-colors duration-500 ${
-                isDarkMode ? 'text-sky-950' : 'text-slate-900'
+                isDarkMode ? 'text-white' : 'text-slate-900'
               }`}
             >
               Mastering Social Algorithms for{' '}
-              <span className="bg-gradient-to-r from-sky-600 via-blue-600 to-indigo-600 bg-clip-text text-transparent">
+              <span className={`bg-gradient-to-r ${
+                isDarkMode 
+                  ? 'from-indigo-400 via-purple-400 to-pink-400' 
+                  : 'from-indigo-600 via-purple-600 to-pink-600'
+              } bg-clip-text text-transparent`}>
                 Explosive Organic Growth
               </span>
             </motion.h2>
@@ -156,7 +168,7 @@ export default function Specialist({ isDarkMode = false }) {
             <motion.p
               variants={cardVariants}
               className={`text-sm sm:text-base font-medium max-w-xl mx-auto transition-colors duration-500 ${
-                isDarkMode ? 'text-sky-900/80' : 'text-slate-600'
+                isDarkMode ? 'text-slate-400' : 'text-slate-600'
               }`}
             >
               SMO isn't just about posting daily. It's about data-driven profile indexing, keyword-rich metadata, audience retention hacking, and viral distribution.
@@ -174,46 +186,54 @@ export default function Specialist({ isDarkMode = false }) {
                   transition={{ type: 'spring', stiffness: 350, damping: 20 }}
                   className={`relative p-6 sm:p-7 rounded-3xl border backdrop-blur-xl transition-all duration-300 group flex flex-col justify-between ${
                     isDarkMode
-                      ? 'bg-white/80 border-sky-200/90 shadow-lg shadow-sky-200/30 hover:border-sky-400'
-                      : 'bg-white border-slate-200/80 shadow-md hover:shadow-xl hover:border-sky-300'
+                      ? 'bg-slate-900/80 border-slate-700 hover:border-indigo-500 shadow-lg shadow-slate-900/30'
+                      : 'bg-white border-indigo-200/80 shadow-md hover:shadow-xl hover:border-indigo-300'
                   }`}
                 >
                   <div>
                     <div className="flex items-center justify-between mb-5">
-                      <div className="w-12 h-12 rounded-2xl flex items-center justify-center bg-gradient-to-br from-sky-500 to-blue-600 text-white shadow-md shadow-sky-500/20 group-hover:scale-110 transition-transform duration-300">
+                      <div className={`w-12 h-12 rounded-2xl flex items-center justify-center bg-gradient-to-br ${
+                        isDarkMode 
+                          ? 'from-indigo-600 to-purple-600' 
+                          : 'from-indigo-500 to-purple-500'
+                      } text-white shadow-md shadow-indigo-500/20 group-hover:scale-110 transition-transform duration-300`}>
                         <IconComp className="w-5 h-5" />
                       </div>
-                      <span className="text-xl font-black text-slate-300 group-hover:text-sky-500 transition-colors">
+                      <span className={`text-xl font-black transition-colors ${
+                        isDarkMode ? 'text-slate-700 group-hover:text-indigo-400' : 'text-indigo-200 group-hover:text-indigo-600'
+                      }`}>
                         {item.step}
                       </span>
                     </div>
 
-                    <span
-                      className={`text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full inline-block mb-2 ${
-                        isDarkMode ? 'bg-sky-100 text-sky-800' : 'bg-slate-100 text-slate-700'
-                      }`}
-                    >
+                    <span className={`text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full inline-block mb-2 transition-colors duration-500 ${
+                      isDarkMode ? 'bg-slate-800 text-indigo-300' : 'bg-indigo-100 text-indigo-700'
+                    }`}>
                       {item.highlight}
                     </span>
 
                     <h3
                       className={`text-base sm:text-lg font-black mb-2 transition-colors duration-300 ${
-                        isDarkMode ? 'text-sky-950 group-hover:text-sky-600' : 'text-slate-900 group-hover:text-sky-600'
+                        isDarkMode ? 'text-white group-hover:text-indigo-400' : 'text-slate-900 group-hover:text-indigo-600'
                       }`}
                     >
                       {item.title}
                     </h3>
 
                     <p
-                      className={`text-xs sm:text-sm font-medium leading-relaxed ${
-                        isDarkMode ? 'text-sky-900/70' : 'text-slate-500'
+                      className={`text-xs sm:text-sm font-medium leading-relaxed transition-colors duration-500 ${
+                        isDarkMode ? 'text-slate-400' : 'text-slate-500'
                       }`}
                     >
                       {item.desc}
                     </p>
                   </div>
 
-                  <div className="mt-5 w-8 h-1 rounded-full bg-slate-200 group-hover:w-full group-hover:bg-gradient-to-r group-hover:from-sky-500 group-hover:to-blue-600 transition-all duration-300" />
+                  <div className={`mt-5 w-8 h-1 rounded-full transition-all duration-300 ${
+                    isDarkMode 
+                      ? 'bg-slate-700 group-hover:w-full group-hover:bg-gradient-to-r group-hover:from-indigo-500 group-hover:to-purple-500' 
+                      : 'bg-indigo-200 group-hover:w-full group-hover:bg-gradient-to-r group-hover:from-indigo-500 group-hover:to-purple-500'
+                  }`} />
                 </motion.div>
               )
             })}
@@ -221,18 +241,22 @@ export default function Specialist({ isDarkMode = false }) {
 
           <motion.div
             variants={cardVariants}
-            className={`p-6 sm:p-10 rounded-3xl border shadow-xl ${
+            className={`p-6 sm:p-10 rounded-3xl border shadow-xl transition-colors duration-500 ${
               isDarkMode
-                ? 'bg-white/90 border-sky-300 shadow-sky-200/50'
-                : 'bg-white border-slate-200/90 shadow-slate-200/80'
+                ? 'bg-slate-900/80 border-slate-700 shadow-slate-900/50'
+                : 'bg-white border-indigo-200/90 shadow-indigo-200/80'
             }`}
           >
             <div className="flex flex-col lg:flex-row gap-8 items-center">
               
               <div className="w-full lg:w-5/12 space-y-3">
                 <div className="mb-4">
-                  <span className="text-xs font-bold text-sky-600 uppercase tracking-wider">Targeted Frameworks</span>
-                  <h3 className="text-xl sm:text-2xl font-black text-slate-900">Platform-Tailored SMO</h3>
+                  <span className={`text-xs font-bold uppercase tracking-wider transition-colors duration-500 ${
+                    isDarkMode ? 'text-indigo-400' : 'text-indigo-600'
+                  }`}>Targeted Frameworks</span>
+                  <h3 className={`text-xl sm:text-2xl font-black transition-colors duration-500 ${
+                    isDarkMode ? 'text-white' : 'text-slate-900'
+                  }`}>Platform-Tailored SMO</h3>
                 </div>
 
                 <div className="grid grid-cols-2 gap-2.5">
@@ -245,13 +269,19 @@ export default function Specialist({ isDarkMode = false }) {
                         onClick={() => setActivePlatform(idx)}
                         className={`flex items-center gap-2.5 p-3 sm:p-3.5 rounded-2xl border text-left font-bold text-xs sm:text-sm transition-all duration-300 ${
                           isSelected
-                            ? 'bg-sky-600 text-white border-sky-600 shadow-md shadow-sky-500/30 scale-[1.02]'
+                            ? isDarkMode
+                              ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white border-indigo-600 shadow-lg shadow-indigo-700/30 scale-[1.02]'
+                              : 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white border-indigo-600 shadow-lg shadow-indigo-500/30 scale-[1.02]'
                             : isDarkMode
-                            ? 'bg-sky-50/80 border-sky-200 text-sky-900 hover:bg-sky-100'
-                            : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
+                              ? 'bg-slate-800/50 border-slate-700 text-slate-300 hover:bg-slate-700'
+                              : 'bg-indigo-50 border-indigo-200 text-indigo-700 hover:bg-indigo-100'
                         }`}
                       >
-                        <PlatformIcon className={`w-4 h-4 ${isSelected ? 'text-white' : 'text-sky-600'}`} />
+                        <PlatformIcon className={`w-4 h-4 ${
+                          isSelected 
+                            ? 'text-white' 
+                            : isDarkMode ? 'text-indigo-400' : 'text-indigo-600'
+                        }`} />
                         <span>{p.name.split(' ')[0]}</span>
                       </button>
                     )
@@ -267,8 +297,8 @@ export default function Specialist({ isDarkMode = false }) {
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, x: -20 }}
                     transition={{ duration: 0.3 }}
-                    className={`p-6 sm:p-8 rounded-2xl border ${
-                      isDarkMode ? 'bg-sky-50/90 border-sky-200' : 'bg-slate-50 border-slate-200'
+                    className={`p-6 sm:p-8 rounded-2xl border transition-colors duration-500 ${
+                      isDarkMode ? 'bg-slate-800/50 border-slate-700' : 'bg-indigo-50 border-indigo-200'
                     }`}
                   >
                     <div className="flex items-center justify-between mb-4">
@@ -279,40 +309,54 @@ export default function Specialist({ isDarkMode = false }) {
                           {React.createElement(platforms[activePlatform].icon, { className: 'w-5 h-5' })}
                         </div>
                         <div>
-                          <h4 className="text-lg font-black text-slate-900">
+                          <h4 className={`text-lg font-black transition-colors duration-500 ${
+                            isDarkMode ? 'text-white' : 'text-slate-900'
+                          }`}>
                             {platforms[activePlatform].name}
                           </h4>
-                          <span className="text-xs font-bold text-sky-600">
+                          <span className={`text-xs font-bold transition-colors duration-500 ${
+                            isDarkMode ? 'text-indigo-400' : 'text-indigo-600'
+                          }`}>
                             {platforms[activePlatform].badge}
                           </span>
                         </div>
                       </div>
 
-                      <span className="text-xs font-extrabold px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-700 border border-emerald-200 flex items-center gap-1">
-                        <HiLightningBolt className="w-3.5 h-3.5 text-emerald-600" />
+                      <span className={`text-xs font-extrabold px-3 py-1.5 rounded-xl flex items-center gap-1 transition-colors duration-500 ${
+                        isDarkMode 
+                          ? 'bg-slate-800 text-indigo-300 border border-slate-700' 
+                          : 'bg-indigo-100 text-indigo-700 border border-indigo-200'
+                      }`}>
+                        <HiLightningBolt className={`w-3.5 h-3.5 ${
+                          isDarkMode ? 'text-indigo-400' : 'text-indigo-600'
+                        }`} />
                         {platforms[activePlatform].kpi}
                       </span>
                     </div>
 
-                    <p className="text-xs sm:text-sm font-medium text-slate-600 leading-relaxed mb-6">
-                      <strong className="text-slate-800">Key Focus:</strong> {platforms[activePlatform].focus}
+                    <p className={`text-xs sm:text-sm font-medium leading-relaxed mb-6 transition-colors duration-500 ${
+                      isDarkMode ? 'text-slate-400' : 'text-slate-600'
+                    }`}>
+                      <strong className={isDarkMode ? 'text-white' : 'text-slate-900'}>Key Focus:</strong> {platforms[activePlatform].focus}
                     </p>
 
-                    <div className="grid grid-cols-2 gap-3 text-xs font-bold text-slate-700">
+                    <div className={`grid grid-cols-2 gap-3 text-xs font-bold transition-colors duration-500 ${
+                      isDarkMode ? 'text-slate-300' : 'text-slate-700'
+                    }`}>
                       <div className="flex items-center gap-2">
-                        <FaCheckCircle className="text-sky-500 w-3.5 h-3.5" />
+                        <FaCheckCircle className={isDarkMode ? 'text-indigo-400' : 'text-indigo-600'} />
                         <span>Search Intent Optimization</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <FaCheckCircle className="text-sky-500 w-3.5 h-3.5" />
+                        <FaCheckCircle className={isDarkMode ? 'text-indigo-400' : 'text-indigo-600'} />
                         <span>Hashtag Clustering</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <FaCheckCircle className="text-sky-500 w-3.5 h-3.5" />
+                        <FaCheckCircle className={isDarkMode ? 'text-indigo-400' : 'text-indigo-600'} />
                         <span>Dwell-Time Content Structuring</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <FaCheckCircle className="text-sky-500 w-3.5 h-3.5" />
+                        <FaCheckCircle className={isDarkMode ? 'text-indigo-400' : 'text-indigo-600'} />
                         <span>Conversion-Focused Bios</span>
                       </div>
                     </div>

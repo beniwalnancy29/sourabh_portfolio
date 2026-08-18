@@ -1,10 +1,11 @@
 import React, { useState } from 'react'
 import { motion } from 'framer-motion'
 import { FaInstagram, FaFacebook, FaLinkedin, FaDownload, FaSun, FaMoon } from 'react-icons/fa'
+import { useTheme } from '../context/ThemeContext'
 
 export default function Navbar() {
+  const { isDarkMode, toggleTheme } = useTheme()
   const [isHovered, setIsHovered] = useState(false)
-  const [isDarkMode, setIsDarkMode] = useState(false)
 
   const containerVariants = {
     hidden: { opacity: 0, y: -20 },
@@ -57,7 +58,7 @@ export default function Navbar() {
     },
     hover: {
       scale: 1.04,
-      boxShadow: '0 12px 25px rgba(14, 165, 233, 0.35)',
+      boxShadow: '0 12px 25px rgba(139, 92, 246, 0.35)',
       transition: { duration: 0.3 },
     },
     tap: {
@@ -70,25 +71,25 @@ export default function Navbar() {
       icon: FaInstagram, 
       link: 'https://www.instagram.com/sourabhsharma.1/', 
       label: 'Instagram',
-      bgColor: 'bg-pink-600',
+      bgColor: isDarkMode ? 'bg-fuchsia-600' : 'bg-pink-600',
       textColor: 'text-white',
-      shadowColor: 'rgba(219, 39, 119, 0.3)'
+      shadowColor: isDarkMode ? 'rgba(192, 38, 211, 0.4)' : 'rgba(219, 39, 119, 0.4)'
     },
     { 
       icon: FaFacebook, 
       link: 'https://www.facebook.com/share/19JbSCGqrr/', 
       label: 'Facebook',
-      bgColor: 'bg-blue-500',
+      bgColor: isDarkMode ? 'bg-blue-700' : 'bg-blue-600',
       textColor: 'text-white',
-      shadowColor: 'rgba(59, 130, 246, 0.3)'
+      shadowColor: isDarkMode ? 'rgba(29, 78, 216, 0.4)' : 'rgba(37, 99, 235, 0.4)'
     },
     { 
       icon: FaLinkedin, 
       link: 'https://www.linkedin.com/in/sourabh-sharma-838b17384?utm_source=share_via&utm_content=profile&utm_medium=member_android', 
       label: 'LinkedIn',
-      bgColor: 'bg-blue-600',
+      bgColor: isDarkMode ? 'bg-cyan-700' : 'bg-blue-700',
       textColor: 'text-white',
-      shadowColor: 'rgba(37, 99, 235, 0.3)'
+      shadowColor: isDarkMode ? 'rgba(14, 116, 144, 0.4)' : 'rgba(29, 78, 216, 0.4)'
     },
   ]
 
@@ -97,11 +98,11 @@ export default function Navbar() {
       initial="hidden"
       animate="visible"
       variants={containerVariants}
-      className={`sticky top-0 z-50 backdrop-blur-md transition-all duration-500 ${
+      className={`sticky top-0 z-50 backdrop-blur-xl transition-all duration-500 ${
         isDarkMode 
-          ? 'bg-sky-100/90 border-b border-sky-300' 
-          : 'bg-white/95 border-b border-gray-200/60'
-      } shadow-sm`}
+          ? 'bg-slate-900/80 border-b border-slate-700/50' 
+          : 'bg-white/80 border-b border-gray-100/50'
+      } shadow-lg`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
@@ -114,10 +115,10 @@ export default function Navbar() {
               <motion.div
                 whileHover={{ scale: 1.08, rotate: 2 }}
                 transition={{ type: 'spring', stiffness: 300, damping: 15 }}
-                className={`relative flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-xl transition-all duration-300 shadow-md ${
+                className={`relative flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-2xl transition-all duration-300 shadow-lg ${
                   isDarkMode 
-                    ? 'bg-gradient-to-br from-sky-500 to-sky-700 text-white shadow-sky-400/30 group-hover:shadow-sky-400/50' 
-                    : 'bg-gradient-to-br from-sky-600 to-blue-700 text-white shadow-sky-600/25 group-hover:shadow-blue-600/40'
+                    ? 'bg-gradient-to-br from-indigo-600 to-purple-600 text-white shadow-indigo-500/30 group-hover:shadow-indigo-500/50' 
+                    : 'bg-gradient-to-br from-indigo-500 to-purple-600 text-white shadow-indigo-500/25 group-hover:shadow-purple-500/40'
                 }`}
               >
                 <svg
@@ -157,17 +158,17 @@ export default function Navbar() {
               >
                 <div className="flex items-center gap-2">
                   <span className={`h-2.5 w-2.5 rounded-full animate-ping absolute ${
-                    isDarkMode ? 'bg-sky-500/70' : 'bg-emerald-400/70'
+                    isDarkMode ? 'bg-indigo-400/70' : 'bg-indigo-400/70'
                   }`} />
                   <span className={`h-2.5 w-2.5 rounded-full relative ${
-                    isDarkMode ? 'bg-sky-600' : 'bg-emerald-500'
+                    isDarkMode ? 'bg-indigo-500' : 'bg-indigo-500'
                   }`} />
                   
                   <motion.span 
                     className={`text-sm sm:text-base font-extrabold tracking-tight transition-colors duration-500 ${
                       isDarkMode 
-                        ? 'text-sky-950 group-hover:text-sky-700' 
-                        : 'text-slate-800 group-hover:text-sky-600'
+                        ? 'text-white group-hover:text-indigo-300' 
+                        : 'text-gray-800 group-hover:text-indigo-600'
                     }`}
                     whileHover={{ x: 3 }}
                     transition={{ type: 'spring', stiffness: 400 }}
@@ -178,7 +179,7 @@ export default function Navbar() {
 
                 <motion.div
                   className={`h-[2px] rounded-full mt-0.5 transition-all duration-300 ${
-                    isDarkMode ? 'bg-sky-600' : 'bg-sky-500'
+                    isDarkMode ? 'bg-indigo-500' : 'bg-indigo-500'
                   }`}
                   initial={{ width: 0 }}
                   whileHover={{ width: '100%' }}
@@ -206,33 +207,32 @@ export default function Navbar() {
               variants={socialIconVariants}
               whileHover="hover"
               whileTap={{ scale: 0.9 }}
-              onClick={() => setIsDarkMode(!isDarkMode)}
+              onClick={toggleTheme}
               className="relative group"
               aria-label="Toggle Theme"
             >
               <motion.div
                 className={`p-2 sm:p-2.5 rounded-xl transition-all duration-300 ${
                   isDarkMode 
-                    ? 'bg-sky-200/80 text-sky-900 border border-sky-300 hover:bg-sky-300' 
-                    : 'bg-gray-100 text-slate-700 hover:bg-gray-200'
+                    ? 'bg-slate-800/80 text-amber-400 border border-slate-700 hover:bg-slate-700' 
+                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                 }`}
               >
                 {isDarkMode ? (
-                  <FaSun className="w-4 h-4 sm:w-5 sm:h-5 text-amber-500" />
+                  <FaSun className="w-4 h-4 sm:w-5 sm:h-5 text-amber-400" />
                 ) : (
                   <FaMoon className="w-4 h-4 sm:w-5 sm:h-5" />
                 )}
               </motion.div>
               <motion.div
                 className={`absolute -top-10 left-1/2 transform -translate-x-1/2 px-2 py-1 text-white text-xs rounded-md whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none ${
-                  isDarkMode ? 'bg-sky-900' : 'bg-slate-800'
+                  isDarkMode ? 'bg-slate-800' : 'bg-gray-800'
                 }`}
               >
                 {isDarkMode ? 'Light Mode' : 'Dark Mode'}
               </motion.div>
             </motion.button>
 
-            {/* Social Icons */}
             {socialIcons.map((social, index) => {
               const IconComponent = social.icon
               return (
@@ -256,7 +256,7 @@ export default function Navbar() {
                   </motion.div>
                   <motion.div
                     className={`absolute -top-10 left-1/2 transform -translate-x-1/2 px-2 py-1 text-white text-xs rounded-md whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none ${
-                      isDarkMode ? 'bg-sky-900' : 'bg-slate-800'
+                      isDarkMode ? 'bg-slate-800' : 'bg-gray-800'
                     }`}
                   >
                     {social.label}
@@ -267,7 +267,7 @@ export default function Navbar() {
 
             <motion.div
               className={`h-8 w-px hidden sm:block transition-colors duration-500 ${
-                isDarkMode ? 'bg-sky-300' : 'bg-gray-200'
+                isDarkMode ? 'bg-slate-700' : 'bg-gray-200'
               }`}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -283,8 +283,8 @@ export default function Navbar() {
               onMouseLeave={() => setIsHovered(false)}
               className={`relative flex items-center gap-1.5 px-3.5 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm shadow-md hover:shadow-lg transition-all duration-300 group overflow-hidden ${
                 isDarkMode
-                  ? 'bg-sky-600 text-white hover:bg-sky-500'
-                  : 'bg-slate-900 text-white hover:bg-slate-800'
+                  ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white hover:from-indigo-700 hover:to-purple-700'
+                  : 'bg-gradient-to-r from-indigo-500 to-purple-600 text-white hover:from-indigo-600 hover:to-purple-700'
               }`}
             >
               <div className="relative flex items-center gap-2 z-10">
@@ -303,7 +303,7 @@ export default function Navbar() {
 
         <motion.div
           className={`absolute top-0 left-0 right-0 h-px transition-colors duration-500 ${
-            isDarkMode ? 'bg-sky-200' : 'bg-gray-200'
+            isDarkMode ? 'bg-indigo-500/30' : 'bg-indigo-400/20'
           }`}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -311,8 +311,8 @@ export default function Navbar() {
         />
         
         <motion.div
-          className={`absolute bottom-0 left-0 h-1 transition-colors duration-500 ${
-            isDarkMode ? 'bg-sky-500' : 'bg-sky-600'
+          className={`absolute bottom-0 left-0 h-[2px] transition-all duration-500 ${
+            isDarkMode ? 'bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500' : 'bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500'
           }`}
           initial={{ width: 0 }}
           animate={{ width: '100%' }}
