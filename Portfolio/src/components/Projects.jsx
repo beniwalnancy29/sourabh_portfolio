@@ -9,7 +9,9 @@ import {
   FaStore, 
   FaSpa, 
   FaDumbbell,
-  FaArrowRight 
+  FaArrowRight,
+  FaGraduationCap,
+  FaUsers
 } from 'react-icons/fa'
 import { HiSparkles, HiTrendingUp } from 'react-icons/hi'
 import { useTheme } from '../context/ThemeContext'
@@ -75,25 +77,43 @@ export default function Projects() {
     },
     {
       id: 4,
-      title: 'FitPulse Nutrition',
-      category: 'Health & Fitness',
-      type: 'D2C E-Commerce Brand',
-      icon: FaDumbbell,
+      title: 'Shubham Suit & Sadi',
+      category: 'Fashion & Retail',
+      type: 'Local Boutique & Wedding Wear',
+      icon: FaShoppingBag,
       themeColor: isDarkMode 
-        ? 'from-indigo-500 to-purple-700' 
-        : 'from-indigo-600 to-purple-600',
-      desc: 'Supplements D2C brand ke liye micro-influencer product placement, organic YouTube Shorts SEO, aur retargeting ad funnels create kiye.',
+        ? 'from-rose-600 to-pink-600' 
+        : 'from-rose-500 to-pink-500',
+      desc: 'Wedding & festive season mein targeted Instagram campaigns, influencer collaborations, aur local SEO strategies ke zariye footfall aur bridal wear bookings mein record growth achieve kiya.',
       kpis: [
-        { label: 'Store Revenue', value: '$45K/mo' },
-        { label: 'Overall ROAS', value: '4.6x' },
-        { label: 'Subscriber List', value: '12K+' },
+        { label: 'Bridal Bookings', value: '120+ Season' },
+        { label: 'Instagram Reach', value: '890K+' },
+        { label: 'Store Walk-ins', value: '+210%' },
       ],
-      tags: ['Performance Marketing', 'Shorts SEO', 'Email Marketing', 'CRO'],
+      tags: ['Fashion SMO', 'Influencer Collab', 'Wedding Campaigns', 'Local SEO'],
+      link: '#',
+    },
+    {
+      id: 5,
+      title: 'Hartron Advanced Skill Centre',
+      category: 'Education & Training',
+      type: 'Skill Development Institute',
+      icon: FaGraduationCap,
+      themeColor: isDarkMode 
+        ? 'from-emerald-600 to-teal-600' 
+        : 'from-emerald-500 to-teal-500',
+      desc: 'Government-affiliated skill development centre ko LinkedIn campaigns, YouTube career content SEO, aur student enrollment funnels ke zariye pan-India visibility aur course enrollments boost kiye.',
+      kpis: [
+        { label: 'Enrollments', value: '2,400+' },
+        { label: 'Course Completion', value: '87%' },
+        { label: 'Placement Rate', value: '64%' },
+      ],
+      tags: ['LinkedIn Ads', 'YouTube SEO', 'Enrollment Funnels', 'Education Marketing'],
       link: '#',
     },
   ]
 
-  const categories = ['All', 'Fashion & Retail', 'Hyperlocal Business', 'Beauty & Salon', 'Health & Fitness']
+  const categories = ['All', 'Fashion & Retail', 'Hyperlocal Business', 'Beauty & Salon', 'Education & Training']
 
   const filteredProjects = activeFilter === 'All' 
     ? projectsData 

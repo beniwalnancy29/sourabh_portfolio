@@ -1,5 +1,5 @@
 import React from 'react'
-import { FaFacebook, FaTwitter, FaInstagram, FaYoutube, FaGithub } from 'react-icons/fa'
+import { FaFacebook, FaTwitter, FaInstagram, FaGithub } from 'react-icons/fa'
 import { MdEmail, MdPhone, MdLocationOn } from 'react-icons/md'
 import { useTheme } from '../context/ThemeContext'
 
@@ -141,18 +141,7 @@ export default function Footer() {
               <FaGithub size={24} />
             </a>
 
-            <a 
-              href="https://www.linkedin.com/in/sourabh-sharma-838b17384" 
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`p-2 rounded-full transition-all duration-300 ${
-                isDarkMode 
-                  ? 'bg-slate-800 hover:bg-blue-600 text-slate-400 hover:text-white' 
-                  : 'bg-indigo-50 hover:bg-blue-600 text-indigo-600 hover:text-white'
-              }`}
-            >
-              <FaYoutube size={24} />
-            </a>
+            
           </div>
         </div>
       </div>
