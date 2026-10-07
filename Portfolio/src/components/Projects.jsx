@@ -118,7 +118,7 @@ export default function Projects() {
     },
     {
       id: 4,
-      title: 'Shubham Suit & Sadi',
+      title: 'Shubham Suits & Sarees',
       category: 'Fashion & Retail',
       type: 'Local Boutique & Wedding Wear',
       icon: FaShoppingBag,

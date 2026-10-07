@@ -43,7 +43,7 @@ export default function Footer() {
   const linkClass = `text-sm transition-colors duration-300 ${t.link}`
 
   return (
-    <footer className={`relative transition-colors duration-500 pt-14 pb-8 px-4 ${t.bg}`}>
+    <footer className={`relative transition-colors duration-500 pt-14 pb-8 px-4 ${t.bg}`} id='Footer'>
       <div className={`absolute top-0 left-0 right-0 h-px ${t.topLine}`} />
 
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-8">

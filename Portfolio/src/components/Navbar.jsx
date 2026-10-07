@@ -279,7 +279,7 @@ export default function Navbar() {
             />
 
             <motion.a
-              href="https://res.cloudinary.com/djxm6sk2w/image/upload/v1791105713/WhatsApp_Image_2026-10-04_at_1.51.13_PM_bdsv1k.jpg"
+              href="https://res.cloudinary.com/djxm6sk2w/image/upload/v1791360374/Click_Here_x3dsce.png"
               variants={buttonVariants}
               whileHover="hover"
               whileTap="tap"
