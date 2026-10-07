@@ -7,9 +7,6 @@ export default function Navbar() {
   const { isDarkMode, toggleTheme } = useTheme()
   const [isHovered, setIsHovered] = useState(false)
 
-  // Color palette
-  // Dark : bg #121212 | card #1C1C1C | text #FAF3E0 | secondary #A0A0A0 | accent #2EC4B6 | button text #121212
-  // Light: bg #FAF3E0 | card #FFFFFF | text #121212 | secondary #5F6368 | accent #0F9D8F | button text #FFFFFF | border #E5E7EB
   const t = isDarkMode
     ? {
         navBg: 'bg-[#121212]/90 border-b border-[#FAF3E0]/10',

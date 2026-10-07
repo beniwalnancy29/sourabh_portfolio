@@ -20,9 +20,6 @@ import { useTheme } from '../context/ThemeContext'
 export default function About() {
   const { isDarkMode } = useTheme()
 
-  // About section palette (same family as Hero, slightly different surface)
-  // Dark : section #1A1A1A | cards #1E1E1E / border #262626 | chips #262626 / border #333 | heading #FAF3E0 | paragraph #B8B8B8 | label & stat numbers #2EC4B6
-  // Light: section #FFFFFF | cards #FFFFFF / border #E5E7EB | chips #F1F3F5 | stats cards #FAF3E0 | heading #121212 | paragraph #5F6368 | label & stat numbers #0F9D8F
   const t = isDarkMode
     ? {
         sectionBg: 'bg-[#1A1A1A]',
@@ -107,11 +104,12 @@ export default function About() {
   ]
 
   const stats = [
-    { number: '3+', label: 'Years Exp.', icon: FaAward },
-    { number: '150+', label: 'Campaigns', icon: FaRocket },
-    { number: '5M+', label: 'Impressions', icon: FaShareAlt },
+    { number: '1.5+', label: 'Years Exp.', icon: FaAward },
+    { number: '15+', label: 'Campaigns', icon: FaRocket },
+    { number: '2M+', label: 'Impressions', icon: FaShareAlt },
     { number: '4.8x', label: 'Avg. ROAS', icon: FaBolt },
   ]
+
 
   const education = [
     {

@@ -20,9 +20,6 @@ export default function Projects() {
   const { isDarkMode } = useTheme()
   const [activeFilter, setActiveFilter] = useState('All')
 
-  // Projects palette
-  // Dark : section #1A1A1A | cards #1E1E1E / border #2A2A2A | heading #FAF3E0 | text #A0A0A0 | teal #2EC4B6 (tags, result numbers, hover only)
-  // Light: section #F8F9FA | cards #FFFFFF / border #E5E7EB | heading #121212 | text #5F6368 | teal #0F9D8F
   const t = isDarkMode
     ? {
         sectionBg: 'bg-[#1A1A1A]',
@@ -71,8 +68,7 @@ export default function Projects() {
         link: 'text-[#121212] hover:text-[#0F9D8F]',
       }
 
-  // featured: true -> shown as a wide card (2 columns) when filter is "All"
-  // image: optional. Add image: '/path.jpg' to any project to show a photo instead of the gradient block
+  
   const projectsData = [
     {
       id: 1,

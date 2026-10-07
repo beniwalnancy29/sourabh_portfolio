@@ -1,19 +1,14 @@
 import React from 'react'
-import { FaFacebook, FaTwitter, FaInstagram, FaGithub } from 'react-icons/fa'
+import { FaFacebook, FaInstagram, FaLinkedin } from 'react-icons/fa'
 import { MdEmail, MdPhone, MdLocationOn } from 'react-icons/md'
 import { useTheme } from '../context/ThemeContext'
 
 export default function Footer() {
   const { isDarkMode } = useTheme()
 
-  // true  -> footer stays dark (#0D0D0D) in light mode too (recommended, strong page ending)
-  // false -> footer switches to a light version (#F1F3F5) in light mode
   const keepFooterDark = true
   const dark = keepFooterDark || isDarkMode
 
-  // Footer palette
-  // Dark : bg #0D0D0D | border #262626 | heading #FAF3E0 | links #A0A0A0 (hover teal #2EC4B6) | copyright #6B6B6B
-  // Light: bg #F1F3F5 | border #E5E7EB | heading #121212 | links #5F6368 (hover teal #0F9D8F) | copyright #9AA0A6
   const t = dark
     ? {
         bg: 'bg-[#0D0D0D]',
@@ -49,7 +44,6 @@ export default function Footer() {
 
   return (
     <footer className={`relative transition-colors duration-500 pt-14 pb-8 px-4 ${t.bg}`}>
-      {/* Thin teal line on top */}
       <div className={`absolute top-0 left-0 right-0 h-px ${t.topLine}`} />
 
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-8">
@@ -149,13 +143,13 @@ export default function Footer() {
             </a>
 
             <a 
-              href="https://github.com/sourabhsharma08" 
+              href="https://www.linkedin.com/in/sourabh-sharma-838b17384?utm_source=share_via&utm_content=profile&utm_medium=member_android'," 
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="GitHub"
+              aria-label="linkedin"
               className={`p-2.5 rounded-full transition-all duration-300 ${t.social}`}
             >
-              <FaGithub size={20} />
+              <FaLinkedin size={20} />
             </a>
 
             
