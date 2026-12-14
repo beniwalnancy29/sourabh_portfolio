@@ -93,7 +93,7 @@ export default function Footer() {
             <li className="flex items-center gap-2.5">
               <MdLocationOn className={`flex-shrink-0 ${t.contactIcon}`} />
               <span className={`text-sm ${t.contactText}`}>
-                Narvana, Haryana
+                Narwana, Haryana
               </span>
             </li>
             <li className="flex items-center gap-2.5">

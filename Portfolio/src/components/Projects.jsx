@@ -102,21 +102,6 @@ export default function Projects() {
       link: '#',
     },
     {
-      id: 3,
-      title: 'Simmi Makeup Studio',
-      category: 'Beauty & Salon',
-      type: 'Bridal & Luxury Studio',
-      icon: FaSpa,
-      desc: 'High-ticket bridal bookings ke liye aesthetic grid transformation, influencer collaboration reels, aur wedding season lead generation funnels implement kiye.',
-      kpis: [
-        { label: 'Bridal Bookings', value: '85+ Season' },
-        { label: 'Video Views', value: '1.2M+' },
-        { label: 'Inbound Inquiries', value: '5.2x' },
-      ],
-      tags: ['Aesthetic Grid SEO', 'Bridal Lead Funnels', 'Viral Reels', 'Influencer SMO'],
-      link: '#',
-    },
-    {
       id: 4,
       title: 'Shubham Suits & Sarees',
       category: 'Fashion & Retail',
